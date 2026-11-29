@@ -28,8 +28,8 @@ st.markdown(
         .block-container { padding-top: 1.5rem; padding-bottom: 2rem; max-width: 1600px; }
         h1, h2, h3 { letter-spacing: -0.035em; }
         .dashboard-kicker { color: #a9aebe; font-size: 0.78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-        .dashboard-title { color: #f6f7fb; font-size: clamp(1.8rem, 3vw, 2.55rem); font-weight: 800; line-height: 1.12; margin: .3rem 0 .4rem 0; }
-        .dashboard-subtitle { color: #a5a9b7; font-size: .98rem; margin-bottom: 1.2rem; }
+        .dashboard-title { color: #f6f7fb; font-size: clamp(1.65rem, 2.6vw, 2.25rem); font-weight: 800; line-height: 1.10; margin: .25rem 0 .35rem 0; }
+        .dashboard-subtitle { color: #a5a9b7; font-size: .94rem; margin-bottom: 1rem; }
         .section-title { color: #f3f4f8; font-size: 1.15rem; font-weight: 700; margin: .35rem 0 .15rem 0; }
         .section-caption { color: #8f95a5; font-size: .83rem; margin-bottom: .65rem; }
         .metric-card {
@@ -196,8 +196,8 @@ with left:
     )
     fig.update_traces(textposition="outside", cliponaxis=False, marker_line_width=0)
     fig.update_coloraxes(showscale=False)
-    fig.update_layout(yaxis=dict(title=None, tickfont=dict(size=10)), xaxis=dict(title="Number of faculty", rangemode="tozero"))
-    apply_layout(fig, height=510)
+    fig.update_layout(yaxis=dict(title=None, tickfont=dict(size=9)), xaxis=dict(title="Number of faculty", rangemode="tozero"), bargap=0.22)
+    apply_layout(fig, height=480)
     section_heading("Faculty by department", "15 departments with the highest faculty counts")
     st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
 
@@ -220,13 +220,14 @@ with right:
 
     campus_counts = df["Campus"].value_counts().reset_index()
     campus_counts.columns = ["Campus", "Faculty"]
+    campus_counts = campus_counts.sort_values("Faculty", ascending=True)
     fig = px.bar(
-        campus_counts, x="Campus", y="Faculty", color="Campus",
+        campus_counts, x="Faculty", y="Campus", orientation="h", color="Campus",
         color_discrete_sequence=PALETTE, text="Faculty",
     )
     fig.update_traces(textposition="outside", cliponaxis=False)
-    fig.update_layout(showlegend=False, xaxis_title=None, yaxis_title="Faculty", xaxis_tickangle=-25)
-    apply_layout(fig, height=260)
+    fig.update_layout(showlegend=False, xaxis_title="Number of faculty", yaxis_title=None, yaxis=dict(tickfont=dict(size=10)), bargap=0.28)
+    apply_layout(fig, height=300)
     section_heading("Faculty by campus", "Faculty headcount across the six campuses")
     st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
 
